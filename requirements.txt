@@ -26,4 +26,5 @@ yamllint>=1.35
 ansible-lint>=24.0
 pytest>=8.0
 pytest-cov>=5.0
+pytest-mock>=3.14
 molecule>=24.0

@@ -1,9 +1,10 @@
-from ..config.settings import Env_Setting
 import pynetbox
+
+from ..config.settings import Env_Setting
 from ..utils import logger
-from rich import print as r_print
 
 log = logger.get_logger("NetBoxClient_Logger")
+
 
 class NetBoxClient:
     """A thin wrapper around NetBox API calls for device and interface lookup."""
@@ -52,7 +53,9 @@ class NetBoxClient:
                 log.error(f"Device '{device_name}' does not exist in NetBox.")
                 return None
 
-            log.info(f"Device '{device_name}' exists in NetBox. Fetching interface details...")
+            log.info(
+                f"Device '{device_name}' exists in NetBox. Fetching interface details..."
+            )
             interfaces = self.nb.dcim.interfaces.filter(device=device_name)
             interface_details = []
             if interfaces:
@@ -89,6 +92,6 @@ if __name__ == "__main__":
     )
     output = netbox.get_device_by_name(device_name="IN-HYD-LAB1-ACC-01")
     print(output)
-    
+
     # output = netbox.get_interfaces(device_name="IN-HYD-LAB1-ACC-01")
     # r_print(output)
