@@ -1,11 +1,12 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Env_Setting(BaseSettings):
-    '''
+    """
     Load Envernment variables
-    '''
+    """
+
     NETBOX_PROD_URL: str = "Netbox prod url did not loaded from env"
     NETBOX_PROD_TOKEN_RW: SecretStr = "Netbox prod token did not loaded from env"
 
